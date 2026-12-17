@@ -13,6 +13,7 @@ export const WORLDS = [
       'A peaceful daytime valley framed by rolling grassy hills, wild sprouts along terraced earth, and a winding dirt trail leading past a lantern-hung oak tree.',
     image: env01,
     highlights: 'Lantern Oak • Winding Stream • Rolling Hills',
+    mapPos: { x: 16, y: 58 },
     hotspots: [
       {
         id: 'oak',
@@ -46,6 +47,7 @@ export const WORLDS = [
       'Beneath a crescent moon and purple dusk sky, warm hanging lanterns illuminate raised seedling beds, wooden fences, and rope bridges strung between tall trees.',
     image: env02,
     highlights: 'Rope Bridges • Glowing Seedlings • Crescent Sky',
+    mapPos: { x: 39, y: 34 },
     hotspots: [
       {
         id: 'bridge',
@@ -79,6 +81,7 @@ export const WORLDS = [
       'Broad sunlit slopes lined with stone-walled garden terraces, wooden footbridges spanning gentle cascades, waterwheels, and classic countryside windmills on the ridge.',
     image: env03,
     highlights: 'Hillside Windmills • Waterwheels • Terraced Plots',
+    mapPos: { x: 63, y: 60 },
     hotspots: [
       {
         id: 'windmill',
@@ -112,6 +115,7 @@ export const WORLDS = [
       'A tranquil lakeside cove reflecting sunset clouds and a slender crescent moon, complete with a timber dock, moored rowboat, distant waterfall, and lantern-lit willow.',
     image: env04,
     highlights: 'Weeping Willow • Timber Pier • Waterfall Cove',
+    mapPos: { x: 84, y: 36 },
     hotspots: [
       {
         id: 'waterfall',
@@ -137,3 +141,5 @@ export const WORLDS = [
     ],
   },
 ];
+
+export const WORLD_IDS = WORLDS.map((w) => w.id);

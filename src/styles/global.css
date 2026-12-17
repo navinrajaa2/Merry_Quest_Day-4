@@ -2197,6 +2197,776 @@ button.char-stage__backdrop:hover .char-stage__sprite--idle {
   75%, 100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
 }
 
+/* ==================== PHASE 3 LIVING WORLD STYLES ==================== */
+.navbar__collect-btn {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+
+.speech-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 310px;
+  background-color: var(--warm-cream);
+  color: var(--ink-dark);
+  border: 2px solid var(--wood-border);
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  box-shadow: 3px 3px 0 var(--wood-border);
+  animation: worldFadeIn 0.25s ease;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid var(--wood-border);
+}
+
+/* Overworld Map & Collectibles */
+.worlds__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.overworld-map {
+  margin-top: 28px;
+  background-color: var(--earth-brown);
+  border: 3px solid var(--wood-border);
+  padding: 10px;
+  box-shadow: var(--shadow-wood);
+}
+
+.overworld-map__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--forest-deep);
+  color: var(--golden-yellow);
+  border: 2px solid var(--wood-border);
+  border-bottom: 0;
+  padding: 9px 14px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+}
+
+.overworld-map__legend {
+  font-family: var(--font-body);
+  color: var(--meadow-soft);
+  font-size: 0.85rem;
+}
+
+.overworld-map__canvas {
+  position: relative;
+  height: 240px;
+  background:
+    radial-gradient(circle at 20% 50%, #C7DBAE 0%, transparent 45%),
+    radial-gradient(circle at 75% 45%, #B8D2A1 0%, transparent 50%),
+    linear-gradient(180deg, #D9E8C6 0%, #C2DAA6 52%, #B5CF96 100%);
+  border: 2px solid var(--wood-border);
+  overflow: hidden;
+}
+
+.overworld-map__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.overworld-map__cloud {
+  position: absolute;
+  width: 66px;
+  height: 16px;
+  background-color: rgba(252, 248, 235, 0.55);
+  box-shadow: 14px -8px 0 0 rgba(252, 248, 235, 0.55);
+  animation: cloudDrift 48s linear infinite;
+  pointer-events: none;
+}
+
+.overworld-map__cloud--1 { top: 14%; animation-delay: -10s; }
+.overworld-map__cloud--2 { top: 72%; animation-delay: -32s; opacity: 0.4; }
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.map-node__thumb-wrap {
+  position: relative;
+  width: 86px;
+  height: 50px;
+  border: 3px solid var(--wood-border);
+  background-color: var(--forest-deep);
+  box-shadow: 3px 3px 0 var(--wood-border);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.map-node:hover .map-node__thumb-wrap {
+  transform: translateY(-3px);
+}
+
+.map-node.is-current .map-node__thumb-wrap {
+  border-color: var(--golden-yellow);
+  box-shadow: 0 0 0 2px var(--wood-border), 4px 4px 0 var(--wood-border);
+  transform: scale(1.07);
+}
+
+.map-node__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-node__badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--meadow-green);
+  color: var(--ink-dark);
+  border: 2px solid var(--wood-border);
+}
+
+.map-node__label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  background-color: var(--parchment-light);
+  color: var(--ink-dark);
+  border: 2px solid var(--wood-border);
+  padding: 2px 7px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--wood-border);
+}
+
+.map-node.is-current .map-node__label {
+  background-color: var(--golden-yellow);
+}
+
+.map-node__stars {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  color: var(--forest-deep);
+  background-color: rgba(252, 248, 235, 0.88);
+  padding: 1px 6px;
+  border: 1px solid var(--wood-border);
+}
+
+.world-collectible {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  background: rgba(252, 248, 235, 0.22);
+  border: 2px solid rgba(234, 203, 119, 0.78);
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.world-collectible:hover {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: rgba(252, 248, 235, 0.45);
+}
+
+.world-collectible.is-found {
+  opacity: 0.76;
+  border-color: var(--meadow-green);
+}
+
+.world-collectible__glow {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--golden-yellow);
+  animation: hotspotPing 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.world-collectible.is-found .world-collectible__glow {
+  display: none;
+}
+
+.world-collectible__check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--meadow-green);
+  color: var(--ink-dark);
+  border: 2px solid var(--wood-border);
+}
+
+.discovery-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--golden-yellow);
+  color: var(--ink-dark);
+  border: 3px solid var(--wood-border);
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  box-shadow: 4px 4px 0 var(--wood-border);
+  animation: worldFadeIn 0.25s ease;
+  max-width: calc(100% - 24px);
+}
+
+.worlds__info-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.worlds__collect-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  background-color: var(--meadow-soft);
+  color: var(--forest-green);
+  border: 2px solid var(--forest-green);
+  padding: 3px 9px;
+}
+
+.world-card-btn__visited {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+/* Collection Book Modal */
+.collection-book {
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--parchment-light);
+  border: 4px solid var(--wood-border);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.collection-book__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background-color: var(--forest-green);
+  color: var(--warm-cream);
+  border-bottom: 3px solid var(--wood-border);
+}
+
+.collection-book__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--golden-yellow);
+}
+
+.collection-book__sub {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.88;
+}
+
+.collection-book__progress-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px 0;
+}
+
+.collection-book__progress-bar {
+  flex: 1;
+  min-width: 180px;
+  height: 14px;
+  background-color: var(--parchment-mid);
+  border: 2px solid var(--wood-border);
+}
+
+.collection-book__progress-fill {
+  height: 100%;
+  background-color: var(--meadow-green);
+  transition: width 0.25s ease;
+}
+
+.collection-book__complete-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  background-color: var(--golden-yellow);
+  border: 2px solid var(--wood-border);
+  padding: 4px 10px;
+}
+
+.collection-book__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 16px 20px 20px;
+}
+
+.collect-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid var(--wood-border);
+  background-color: var(--warm-cream);
+}
+
+.collect-card.is-found {
+  box-shadow: 3px 3px 0 var(--wood-border);
+}
+
+.collect-card.is-locked {
+  background-color: var(--parchment-mid);
+  opacity: 0.88;
+}
+
+.collect-card__icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background-color: var(--parchment-light);
+  border: 2px solid var(--wood-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collect-card__cat {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  color: var(--earth-brown);
+}
+
+.collect-card__name {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  color: var(--forest-green);
+}
+
+.collect-card__desc {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-dark);
+}
+
+.collect-card__world {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.collection-book__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: var(--parchment-mid);
+  border-top: 2px solid var(--wood-border);
+}
+
+/* ==================== THE LITTLE GARDEN ==================== */
+.garden-section {
+  background-color: #E5DEC4;
+  border-bottom: 3px solid var(--wood-border);
+}
+
+.garden-board {
+  background-color: var(--earth-brown);
+  border: 3px solid var(--wood-border);
+  padding: 12px;
+  box-shadow: var(--shadow-wood);
+}
+
+.garden-board__inner {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 28px;
+  background-color: var(--parchment-light);
+  border: 2px solid var(--wood-border);
+  padding: 26px;
+  align-items: center;
+}
+
+.garden-stage {
+  position: relative;
+  min-height: 280px;
+  background: linear-gradient(180deg, #DDF0F5 0%, #DFECCB 64%, #C7DBAE 100%);
+  border: 3px solid var(--wood-border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 16px 18px;
+  overflow: hidden;
+}
+
+.garden-stage__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.garden-stage__sun {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--golden-yellow);
+  border: 2px solid var(--wood-border);
+}
+
+.garden-stage__svg.is-swaying {
+  transform-origin: bottom center;
+  animation: plantSway 3.4s ease-in-out infinite;
+}
+
+.garden-stage__bloom-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  background-color: var(--golden-yellow);
+  border: 2px solid var(--wood-border);
+  padding: 4px 10px;
+  box-shadow: 2px 2px 0 var(--wood-border);
+}
+
+.garden-droplets {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 110px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.garden-drop {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  background-color: #6EC6F0;
+  border: 2px solid var(--forest-deep);
+  animation: dropFall 0.58s ease-in infinite;
+}
+
+.garden-drop--1 { left: 12px; animation-delay: 0s; }
+.garden-drop--2 { left: 38px; animation-delay: 0.14s; }
+.garden-drop--3 { left: 64px; animation-delay: 0.28s; }
+
+.garden-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.garden-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background-color: var(--warm-cream);
+  border: 2px solid rgba(74, 51, 33, 0.35);
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+
+.garden-step.is-done {
+  opacity: 1;
+  background-color: var(--meadow-soft);
+  border-color: var(--forest-green);
+}
+
+.garden-step.is-current {
+  background-color: var(--golden-yellow);
+  border-color: var(--wood-border);
+  box-shadow: 2px 2px 0 var(--wood-border);
+}
+
+.garden-step__num {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  color: var(--forest-green);
+}
+
+.garden-step__name {
+  line-height: 1.2;
+}
+
+.garden-status-box {
+  background-color: var(--warm-cream);
+  border: 2px solid var(--wood-border);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.garden-status-box__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--forest-green);
+}
+
+.garden-status-box__text {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-dark);
+}
+
+.garden-status-box__feedback {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--forest-green);
+}
+
+.garden-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.garden-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== INTERACTIVE STORYBOOK ==================== */
+.storybook-section {
+  background-color: var(--warm-cream);
+  border-bottom: 3px solid var(--wood-border);
+}
+
+.storybook-book {
+  background-color: var(--earth-brown);
+  border: 4px solid var(--wood-border);
+  padding: 12px;
+  box-shadow: var(--shadow-wood);
+  outline: none;
+}
+
+.storybook-book:focus-visible {
+  outline: 3px solid var(--golden-yellow);
+  outline-offset: 4px;
+}
+
+.storybook-book__pages {
+  display: grid;
+  grid-template-columns: 1.15fr 10px 0.85fr;
+  background-color: var(--parchment-light);
+  border: 2px solid var(--wood-border);
+}
+
+.storybook-page {
+  padding: 24px;
+}
+
+.storybook-spine {
+  background: linear-gradient(
+    90deg,
+    rgba(74, 51, 33, 0.25) 0%,
+    rgba(74, 51, 33, 0.55) 50%,
+    rgba(74, 51, 33, 0.25) 100%
+  );
+}
+
+.storybook-art-frame {
+  border: 3px solid var(--wood-border);
+  overflow: hidden;
+  background-color: var(--forest-deep);
+  aspect-ratio: 16 / 9;
+}
+
+.storybook-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: worldFadeIn 0.3s ease;
+}
+
+.storybook-art-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  color: var(--earth-brown);
+}
+
+.storybook-page--text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: worldFadeIn 0.28s ease;
+}
+
+.storybook-chapter-pill {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  background-color: var(--golden-yellow);
+  border: 2px solid var(--wood-border);
+  padding: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.storybook-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  color: var(--forest-green);
+}
+
+.storybook-desc {
+  margin: 0 0 20px;
+  font-size: 1.04rem;
+  color: var(--ink-dark);
+}
+
+.storybook-cameo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: var(--warm-cream);
+  border: 2px solid var(--wood-border);
+  margin-bottom: 22px;
+}
+
+.storybook-cameo__sprite {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.storybook-cameo__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  color: var(--earth-brown);
+}
+
+.storybook-cameo__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--forest-green);
+}
+
+.storybook-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.storybook-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.storybook-dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--parchment-mid);
+  border: 2px solid var(--wood-border);
+  padding: 0;
+  cursor: pointer;
+}
+
+.storybook-dot.is-active {
+  background-color: var(--forest-green);
+  transform: scale(1.2);
+}
+
+.countdown-unit__val.is-ticking {
+  animation: clockTick 1s steps(2, end) infinite;
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes dropFall {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(96px); opacity: 0; }
+}
+
+@keyframes clockTick {
+  0%, 100% { color: var(--forest-green); }
+  50% { color: #1E3E2B; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overworld-map__cloud,
+  .world-collectible__glow,
+  .garden-stage__svg.is-swaying,
+  .garden-drop,
+  .countdown-unit__val.is-ticking {
+    animation: none;
+  }
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
   .navbar__links {
@@ -2205,8 +2975,14 @@ button.char-stage__backdrop:hover .char-stage__sprite--idle {
   .about__grid,
   .characters__layout,
   .worlds__explorer,
-  .booking-grid {
+  .booking-grid,
+  .garden-board__inner,
+  .storybook-book__pages {
     grid-template-columns: 1fr;
+  }
+  .storybook-spine {
+    height: 8px;
+    width: 100%;
   }
   .characters__roster {
     display: grid;
@@ -2228,7 +3004,8 @@ button.char-stage__backdrop:hover .char-stage__sprite--idle {
     padding: 64px 0;
   }
   .navbar__links,
-  .navbar__cta {
+  .navbar__cta,
+  .navbar__collect-btn {
     display: none;
   }
   .navbar__menu-btn {
@@ -2251,6 +3028,34 @@ button.char-stage__backdrop:hover .char-stage__sprite--idle {
       rgba(24, 52, 36, 0.78) 65%,
       rgba(24, 52, 36, 0.88) 100%
     );
+  }
+  .overworld-map__canvas {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+  .overworld-map__trail,
+  .overworld-map__cloud {
+    display: none;
+  }
+  .map-node {
+    position: static;
+    transform: none;
+    background-color: rgba(252, 248, 235, 0.55);
+    border: 2px solid var(--wood-border);
+    padding: 10px;
+  }
+  .map-node__label {
+    white-space: normal;
+    text-align: center;
+  }
+  .collection-book__grid {
+    grid-template-columns: 1fr;
+  }
+  .garden-stepper {
+    grid-template-columns: repeat(2, 1fr);
   }
   .about__pillars,
   .char-stage__inner,
@@ -2281,13 +3086,16 @@ button.char-stage__backdrop:hover .char-stage__sprite--idle {
   .container {
     padding: 0 16px;
   }
+  .overworld-map__canvas,
   .gallery__grid,
   .release-spec-board {
     grid-template-columns: 1fr;
   }
   .char-stage__inner,
   .parchment-panel,
-  .wood-frame__inner {
+  .wood-frame__inner,
+  .garden-board__inner,
+  .storybook-page {
     padding: 18px;
   }
   .world-hotspot__tag {

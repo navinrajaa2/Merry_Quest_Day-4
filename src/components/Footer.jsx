@@ -89,6 +89,12 @@ export default function Footer() {
                 <a href="#worlds">Worlds</a>
               </li>
               <li>
+                <a href="#garden">The Little Garden</a>
+              </li>
+              <li>
+                <a href="#storybook">Storybook</a>
+              </li>
+              <li>
                 <a href="#gallery">Gallery</a>
               </li>
             </ul>

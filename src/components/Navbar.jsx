@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sprout } from 'lucide-react';
+import { Menu, X, Sprout, BookOpen } from 'lucide-react';
 import gameLogo from '../assets/logo/GAME_LOGO.png';
 
 const NAV_LINKS = [
@@ -7,11 +7,16 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Characters', href: '#characters' },
   { label: 'Worlds', href: '#worlds' },
-  { label: 'Gameplay', href: '#features' },
+  { label: 'Garden', href: '#garden' },
+  { label: 'Story', href: '#storybook' },
   { label: 'Gallery', href: '#gallery' },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  collectibleCount = 0,
+  collectibleTotal = 8,
+  onOpenCollectionBook,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -56,6 +61,21 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          {onOpenCollectionBook && (
+            <button
+              type="button"
+              className="btn btn-parchment navbar__collect-btn"
+              onClick={onOpenCollectionBook}
+              aria-label={`Open Collection Book (${collectibleCount} of ${collectibleTotal} discovered)`}
+              title="Meadow Collection Book"
+            >
+              <BookOpen size={15} aria-hidden="true" />
+              <span>
+                {collectibleCount}/{collectibleTotal}
+              </span>
+            </button>
+          )}
+
           <a href="#prebook" className="btn btn-primary navbar__cta">
             <Sprout size={16} aria-hidden="true" />
             <span>Pre-book</span>
@@ -92,15 +112,33 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <a
-          href="#prebook"
-          className="btn btn-primary"
-          style={{ width: '100%' }}
-          onClick={handleLinkClick}
-        >
-          <Sprout size={18} aria-hidden="true" />
-          <span>Pre-book for Free</span>
-        </a>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {onOpenCollectionBook && (
+            <button
+              type="button"
+              className="btn btn-parchment"
+              style={{ width: '100%' }}
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenCollectionBook();
+              }}
+            >
+              <BookOpen size={17} aria-hidden="true" />
+              <span>
+                Collection Book ({collectibleCount}/{collectibleTotal})
+              </span>
+            </button>
+          )}
+          <a
+            href="#prebook"
+            className="btn btn-primary"
+            style={{ width: '100%' }}
+            onClick={handleLinkClick}
+          >
+            <Sprout size={18} aria-hidden="true" />
+            <span>Pre-Book Your Adventure</span>
+          </a>
+        </div>
       </div>
     </header>
   );

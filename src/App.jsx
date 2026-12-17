@@ -6,25 +6,76 @@ import About from './components/About';
 import Characters from './components/Characters';
 import Features from './components/Features';
 import Worlds from './components/Worlds';
+import LittleGarden from './components/LittleGarden';
+import Storybook from './components/Storybook';
 import Gallery from './components/Gallery';
 import BookingForm from './components/BookingForm';
 import BookingLookup from './components/BookingLookup';
 import Countdown from './components/Countdown';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
+import CollectionBook from './components/CollectionBook';
+import { WORLD_IDS } from './data/worlds';
+import { COLLECTIBLE_IDS } from './data/collectibles';
+import {
+  getDiscoveredCollectibles,
+  discoverCollectible,
+  resetDiscoveredCollectibles,
+  getWorldPreferences,
+  saveWorldPreferences,
+} from './utils/worldProgressStorage';
 
 export default function App() {
   const [latestBookingId, setLatestBookingId] = useState('');
+  const [discoveredCollectibleIds, setDiscoveredCollectibleIds] = useState(() =>
+    getDiscoveredCollectibles(COLLECTIBLE_IDS)
+  );
+  const [visitedWorldIds, setVisitedWorldIds] = useState(
+    () => getWorldPreferences(WORLD_IDS).visitedWorldIds
+  );
+  const [isCollectionOpen, setIsCollectionOpen] = useState(false);
+
+  const handleVisitWorld = (worldId) => {
+    setVisitedWorldIds((prev) => {
+      if (prev.includes(worldId)) return prev;
+      const updated = [...prev, worldId];
+      saveWorldPreferences({ visitedWorldIds: updated }, WORLD_IDS);
+      return updated;
+    });
+  };
+
+  const handleDiscoverCollectible = (collectibleId) => {
+    const result = discoverCollectible(collectibleId, COLLECTIBLE_IDS);
+    setDiscoveredCollectibleIds(result.ids);
+    return result;
+  };
+
+  const handleResetCollection = () => {
+    const empty = resetDiscoveredCollectibles();
+    setDiscoveredCollectibleIds(empty);
+  };
 
   return (
     <div className="app-shell">
-      <Navbar />
+      <Navbar
+        collectibleCount={discoveredCollectibleIds.length}
+        collectibleTotal={COLLECTIBLE_IDS.length}
+        onOpenCollectionBook={() => setIsCollectionOpen(true)}
+      />
       <main>
         <Hero />
         <About />
         <Characters />
         <Features />
-        <Worlds />
+        <Worlds
+          visitedWorldIds={visitedWorldIds}
+          onVisitWorld={handleVisitWorld}
+          discoveredCollectibleIds={discoveredCollectibleIds}
+          onDiscoverCollectible={handleDiscoverCollectible}
+          onOpenCollectionBook={() => setIsCollectionOpen(true)}
+        />
+        <LittleGarden />
+        <Storybook />
         <Gallery />
 
         <section
@@ -59,6 +110,13 @@ export default function App() {
         <FinalCTA />
       </main>
       <Footer />
+
+      <CollectionBook
+        isOpen={isCollectionOpen}
+        onClose={() => setIsCollectionOpen(false)}
+        discoveredIds={discoveredCollectibleIds}
+        onResetCollection={handleResetCollection}
+      />
     </div>
   );
 }

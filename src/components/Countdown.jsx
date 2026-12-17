@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Clock } from 'lucide-react';
 
-// 2027-02-24 15:30:00 in Asia/Kolkata (+05:30)
+// Official Launch Instant: 24 February 2027, 3:30 PM IST (Asia/Kolkata, +05:30)
 const RELEASE_ISO_IST = '2027-02-24T15:30:00+05:30';
 const RELEASE_TIMESTAMP_MS = new Date(RELEASE_ISO_IST).getTime();
 
@@ -16,7 +16,7 @@ const RELEASE_FACTS = [
   { label: 'Mode', value: 'Single Player' },
 ];
 
-function computeTimeLeft(nowMs) {
+export function computeTimeLeft(nowMs = Date.now()) {
   const diff = Math.max(0, RELEASE_TIMESTAMP_MS - nowMs);
   const totalSeconds = Math.floor(diff / 1000);
   const days = Math.floor(totalSeconds / 86400);
@@ -25,7 +25,7 @@ function computeTimeLeft(nowMs) {
   const seconds = totalSeconds % 60;
 
   return {
-    reachedZero: diff === 0,
+    isLaunched: diff === 0,
     days,
     hours,
     minutes,
@@ -63,7 +63,7 @@ export default function Countdown() {
     { label: 'Days', value: String(timeLeft.days).padStart(2, '0') },
     { label: 'Hours', value: padTwo(timeLeft.hours) },
     { label: 'Minutes', value: padTwo(timeLeft.minutes) },
-    { label: 'Seconds', value: padTwo(timeLeft.seconds) },
+    { label: 'Seconds', value: padTwo(timeLeft.seconds), isSeconds: true },
   ];
 
   const kolkataFormatted = formatKolkataCheck();
@@ -77,14 +77,18 @@ export default function Countdown() {
       <div className="container">
         <span className="section-eyebrow section-eyebrow--gold">
           <Clock size={14} aria-hidden="true" />
-          <span>Official Release Clock • Asia/Kolkata</span>
+          <span>
+            {timeLeft.isLaunched
+              ? 'Launch Day Has Arrived!'
+              : 'Official Release Clock • Asia/Kolkata'}
+          </span>
         </span>
         <h2
           id="countdown-heading"
           className="section-title section-title--light"
         >
-          {timeLeft.reachedZero
-            ? 'Sprouts and Lands Is Out Now!'
+          {timeLeft.isLaunched
+            ? 'Sprouts and Lands Is Now Live!'
             : 'Counting Down to Launch Day'}
         </h2>
         <p
@@ -92,7 +96,7 @@ export default function Countdown() {
           style={{ margin: '0 auto', maxWidth: '58ch' }}
         >
           Anchored to Indian Standard Time ({kolkataFormatted} IST) for
-          simultaneous worldwide release.
+          simultaneous worldwide release on Steam and Epic Games Store.
         </p>
 
         <div className="countdown-badges">
@@ -106,7 +110,13 @@ export default function Countdown() {
           {units.map((unit) => (
             <div key={unit.label} className="countdown-unit">
               <div className="countdown-unit__inner">
-                <span className="countdown-unit__val">{unit.value}</span>
+                <span
+                  className={`countdown-unit__val ${
+                    unit.isSeconds && !timeLeft.isLaunched ? 'is-ticking' : ''
+                  }`}
+                >
+                  {unit.value}
+                </span>
                 <span className="countdown-unit__label">{unit.label}</span>
               </div>
             </div>
